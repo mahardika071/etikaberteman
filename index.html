@@ -1,127 +1,2204 @@
-# RENCANA PELAKSANAAN LAYANAN (RPL) BIMBINGAN KLASIKAL
-**KURIKULUM MERDEKA**
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ruang Etika Sebaya — Multimedia Interaktif Kelas 7 SMP</title>
+  <!-- Memuat Tailwind CSS untuk tata letak responsif dan utilitas -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Memuat Tone.js untuk efek suara lembut opsional tanpa file eksternal -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+  <!-- Memuat Font Google: Fredoka untuk judul ceria & Plus Jakarta Sans untuk keterbacaan -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
----
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Fredoka', 'Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              50: '#F0FDFA',
+              100: '#CCFBF1',
+              200: '#99F6E4',
+              400: '#2DD4BF',
+              500: '#14B8A6',
+              600: '#0D9488',
+              700: '#0F766E',
+            },
+            warm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            coral: {
+              50: '#FFF1F2',
+              100: '#FFE4E6',
+              200: '#FECDD3',
+              400: '#FB7185',
+              500: '#F43F5E',
+              600: '#E11D48',
+              700: '#BE123C',
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-## A. IDENTITAS LAYANAN
-* **Satuan Pendidikan:** SMP ... (Isi nama sekolah)
-* **Kelas / Semester:** VII (Tujuh) / Ganjil atau Genap
-* **Tahun Pelajaran:** 2026/2027
-* **Komponen Layanan:** Layanan Dasar
-* **Bidang Layanan:** Sosial
-* **Topik / Tema Layanan:** Etika Berteman Sebaya (Membangun Pertemanan yang Sehat dan Positif)
-* **Fungsi Layanan:** Pemahaman dan Pencegahan (Preventif)
-* **Alokasi Waktu:** 1 x 40 Menit (1 Pertemuan)
+  <style>
+    /* =========================================================================
+       GAYA VISUAL TIMBUL (CLAY / NEUMORPHIC 3D) & ANIMASI HALUS
+       ========================================================================= */
+    :root {
+      --bg-gradient: radial-gradient(circle at 12% 15%, #DDF7F3 0%, #F7FAF8 42%, #FFF3E0 100%);
+      --text-main: #1E293B;
+      --text-muted: #475569;
+    }
 
----
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
 
-## B. STANDAR KOMPETENSI KEMANDIRIAN PESERTA DIDIK (SKKPD)
-* **Aspek Perkembangan:** Kematangan Hubungan dengan Teman Sebaya
-* **Tahap Pengenalan:** Mempelajari norma-norma pergaulan dengan teman sebaya yang beragam latar belakang.
-* **Tahap Akomodasi:** Menyadari keragaman latar belakang teman sebaya yang mendasari pergaulan.
-* **Tahap Tindakan:** Bekerja sama dengan teman sebaya yang beragam latar belakang dan menerapkan etika pergaulan yang baik.
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+    }
 
----
+    /* Efek kartu timbul 3D bergaya claymorphism lembut */
+    .clay-surface {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 28px -8px rgba(15, 23, 42, 0.09),
+        0 4px 10px -2px rgba(15, 23, 42, 0.04),
+        inset 0 4px 10px rgba(255, 255, 255, 0.95),
+        inset 0 -5px 12px rgba(148, 163, 184, 0.14);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
 
-## C. TUJUAN LAYANAN
-1. **Tujuan Umum:**
-   Peserta didik mampu memahami dan menerapkan etika berteman sebaya secara sehat, saling menghargai, dan positif dalam kehidupan sehari-hari di lingkungan sekolah maupun masyarakat.
-2. **Tujuan Khusus:**
-   * Peserta didik dapat menjelaskan pengertian dan pentingnya etika dalam berteman sebaya. (C2)
-   * Peserta didik dapat mengidentifikasi contoh perilaku pertemanan yang positif dan perilaku yang harus dihindari (seperti perundungan/bullying dan *toxic friendship*). (C4)
-   * Peserta didik dapat merancang komitmen sikap dalam menjaga etika berteman yang baik. (P5/A4)
+    .clay-surface:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 20px 34px -10px rgba(15, 23, 42, 0.12),
+        0 6px 14px -3px rgba(15, 23, 42, 0.05),
+        inset 0 4px 10px rgba(255, 255, 255, 1),
+        inset 0 -5px 12px rgba(148, 163, 184, 0.16);
+    }
 
----
+    /* Kartu pilar timbul dengan aksen warna pastel */
+    .clay-card-mint {
+      background: linear-gradient(165deg, #FFFFFF 0%, #E6FAF6 100%);
+      border-radius: 28px;
+      border: 2.5px solid #99F6E4;
+      box-shadow:
+        0 14px 0 #5EEAD4,
+        0 22px 32px -10px rgba(13, 148, 136, 0.2),
+        inset 0 5px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
 
-## D. METODE, MEDIA, DAN ALAT
-* **Metode:** Ceramah interaktif, Diskusi Kelompok, Studi Kasus (*Case Study*), dan Refleksi.
-* **Media:** Slide Presentasi (PowerPoint/Canva), Video pendek tentang pertemanan, Kartu Kasus.
-* **Alat:** LCD Proyektor, Laptop, Papan Tulis, Spidol, Lembar Kerja Peserta Didik (LKPD).
+    .clay-card-mint:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 18px 0 #2DD4BF,
+        0 26px 38px -10px rgba(13, 148, 136, 0.25),
+        inset 0 5px 12px rgba(255, 255, 255, 1);
+    }
 
----
+    .clay-card-warm {
+      background: linear-gradient(165deg, #FFFFFF 0%, #FEF6DC 100%);
+      border-radius: 28px;
+      border: 2.5px solid #FDE68A;
+      box-shadow:
+        0 14px 0 #FBBF24,
+        0 22px 32px -10px rgba(217, 119, 6, 0.18),
+        inset 0 5px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
 
-## E. LANGKAH-LANGKAH KEGIATAN LAYANAN
+    .clay-card-warm:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 18px 0 #F59E0B,
+        0 26px 38px -10px rgba(217, 119, 6, 0.24),
+        inset 0 5px 12px rgba(255, 255, 255, 1);
+    }
 
-### 1. Tahap Awal / Pendahuluan (5 Menit)
-* Guru BK membuka layanan dengan salam, menyapa peserta didik dengan ramah, dan mengajak berdoa bersama.
-* Guru BK mengecek kehadiran dan menanyakan kabar peserta didik.
-* **Apersepsi & Ice Breaking:** Guru BK melakukan permainan singkat (misalnya: "Tepuk Fokus" atau menanyakan satu kata yang menggambarkan sahabat ideal menurut mereka).
-* Guru BK menyampaikan topik layanan, tujuan yang ingin dicapai, serta langkah-langkah kegiatan yang akan dilaksanakan.
-* Guru BK menanyakan kesiapan peserta didik untuk memasuki tahap inti.
+    .clay-card-coral {
+      background: linear-gradient(165deg, #FFFFFF 0%, #FFE8EC 100%);
+      border-radius: 28px;
+      border: 2.5px solid #FECDD3;
+      box-shadow:
+        0 14px 0 #FB7185,
+        0 22px 32px -10px rgba(225, 29, 72, 0.18),
+        inset 0 5px 12px rgba(255, 255, 255, 0.95);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
 
-### 2. Tahap Inti (25 Menit)
-* **Eksplorasi (Stimulasi):** Guru BK menayangkan video singkat atau gambar ilustrasi tentang dinamika pertemanan anak SMP (misalnya: bercanda yang berlebihan hingga menyakiti perasaan teman).
-* **Penjelasan Materi:** Guru BK memaparkan materi singkat mengenai pengertian etika berteman, 5 pilar etika berteman sebaya (saling menghormati, jujur, empati, menjaga batasan/privasi, dan tidak membeda-bedakan), serta batasan dalam bercanda.
-* **Diskusi Kelompok (Studi Kasus):**
-  * Peserta didik dibagi menjadi 4–5 kelompok kecil.
-  * Setiap kelompok diberikan satu Kartu Kasus mengenai masalah pertemanan (contoh: teman yang suka menyebarkan rahasia, teman yang sering mengejek fisik/body shaming, atau teman yang mengajak membolos).
-  * Kelompok mendiskusikan solusi terbaik berdasarkan etika berteman dan menuliskannya di LKPD.
-* **Presentasi & Penguatan:** Perwakilan 2 kelompok membacakan hasil diskusinya. Guru BK memberikan apresiasi dan penguatan terhadap jawaban peserta didik.
+    .clay-card-coral:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        0 18px 0 #F43F5E,
+        0 26px 38px -10px rgba(225, 29, 72, 0.24),
+        inset 0 5px 12px rgba(255, 255, 255, 1);
+    }
 
-### 3. Tahap Penutup (10 Menit)
-* **Refleksi:** Guru BK mengajak peserta didik menyimpulkan materi yang telah dipelajari hari ini.
-* **Komitmen Diri:** Peserta didik menuliskan satu komitmen singkat di kertas/LKPD tentang sikap positif yang akan mereka terapkan mulai hari ini kepada teman-temannya.
-* Guru BK membagikan instrumen evaluasi hasil (angket singkat/Google Form).
-* Guru BK menyampaikan informasi layanan berikutnya dan menutup kegiatan dengan doa serta salam.
+    /* Tombol 3D timbul interaktif */
+    .btn-3d-mint {
+      background: linear-gradient(180deg, #2DD4BF 0%, #0D9488 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 6px 0 #0F766E,
+        0 10px 18px rgba(13, 148, 136, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+    }
 
----
+    .btn-3d-mint:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #0F766E,
+        0 14px 22px rgba(13, 148, 136, 0.34),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
 
-## F. EVALUASI
-1. **Evaluasi Proses:**
-   Dilakukan oleh Guru BK selama layanan berlangsung menggunakan lembar observasi untuk melihat antusiasme, keaktifan berdiskusi, dan sikap saling menghargai peserta didik di kelas.
-2. **Evaluasi Hasil:**
-   Dilakukan di akhir layanan menggunakan angket penilaian diri untuk mengukur pemahaman baru (Understanding), perasaan positif (Comfortable), dan rencana tindakan (Action) peserta didik.
+    .btn-3d-mint:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #0F766E,
+        0 4px 8px rgba(13, 148, 136, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
 
----
+    .btn-3d-warm {
+      background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 6px 0 #B45309,
+        0 10px 18px rgba(217, 119, 6, 0.28),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+    }
 
-**Mengetahui,**  
-**Kepala Sekolah SMP ...** | **Jember, ... 2026**  
-**Guru Bimbingan dan Konseling**  
-<br><br><br>
-**(.............................................)** | **(.............................................)**  
-NIP. ... | NIP. ...
+    .btn-3d-warm:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #B45309,
+        0 14px 22px rgba(217, 119, 6, 0.34),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
 
----
+    .btn-3d-warm:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #B45309,
+        0 4px 8px rgba(217, 119, 6, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
 
-## LAMPIRAN 1: URAIAN MATERI SINGKAT
+    .btn-3d-coral {
+      background: linear-gradient(180deg, #FB7185 0%, #E11D48 100%);
+      color: #FFFFFF;
+      box-shadow:
+        0 6px 0 #BE123C,
+        0 10px 18px rgba(225, 29, 72, 0.26),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.15s ease;
+    }
 
-### Etika Berteman Sebaya di Usia Remaja
-Masa SMP adalah masa transisi di mana teman sebaya memiliki peran sangat penting. Agar pertemanan membawa dampak positif, diperlukan **etika berteman**, yaitu aturan atau tata krama tidak tertulis yang membuat semua pihak merasa nyaman dan dihargai.
+    .btn-3d-coral:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+      box-shadow:
+        0 8px 0 #BE123C,
+        0 14px 22px rgba(225, 29, 72, 0.32),
+        inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
 
-**5 Prinsip Utama Etika Berteman Sebaya:**
-1. **Saling Menghargai & Tidak Membeda-bedakan:** Menghormati perbedaan fisik, latar belakang ekonomi, agama, dan hobi.
-2. **Menjaga Batasan dalam Bercanda:** Bercanda boleh, tetapi tidak boleh merendahkan fisik (*body shaming*), menghina nama orang tua, atau membuat teman merasa dipermalukan.
-3. **Menjaga Kepercayaan dan Privasi:** Tidak menyebarkan rahasia teman dan tidak membicarakan keburukan teman di belakang (*gosip*).
-4. **Berempati dan Saling Mendukung:** Hadir saat teman sedang kesulitan dan ikut senang saat teman meraih prestasi.
-5. **Berani Berkata "Tidak" pada Hal Negatif:** Teman sejati tidak akan mengajak pada pelanggaran aturan (seperti merokok, membolos, atau merundung orang lain).
+    .btn-3d-coral:active {
+      transform: translateY(4px);
+      box-shadow:
+        0 2px 0 #BE123C,
+        0 4px 8px rgba(225, 29, 72, 0.2),
+        inset 0 2px 4px rgba(255, 255, 255, 0.4);
+    }
 
----
+    .btn-3d-neutral {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+      color: #334155;
+      border: 2px solid #CBD5E1;
+      box-shadow:
+        0 5px 0 #CBD5E1,
+        0 8px 14px rgba(15, 23, 42, 0.08),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.15s ease;
+    }
 
-## LAMPIRAN 2: LEMBAR KERJA PESERTA DIDIK (LKPD)
+    .btn-3d-neutral:hover {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+      transform: translateY(-2px);
+    }
 
-**Nama Kelompok:** ...........................  
-**Kelas:** VII - ...  
+    .btn-3d-neutral:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #CBD5E1;
+    }
 
-**Petunjuk:** Bacalah kasus yang diterima kelompokmu, lalu diskusikan pertanyaan di bawah ini!
+    /* Judul utama timbul seperti banner 3D */
+    .title-3d-banner {
+      background: linear-gradient(180deg, #2DD4BF 0%, #0D9488 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 0 #FEF3C7) drop-shadow(0 8px 14px rgba(15, 118, 110, 0.22));
+    }
 
-**Contoh Kartu Kasus:**
-* *Kasus A:* Andi sering memanggil Budi dengan sebutan yang mengejek bentuk tubuhnya. Saat Budi marah, Andi berkata, "Ah, gitu aja baper, kan cuma bercanda!"
-* *Kasus B:* Siti menceritakan masalah keluarganya kepada Rani dan meminta Rani merahasiakannya. Keesokan harinya, Rani malah menceritakannya ke grup WhatsApp kelas.
+    .badge-3d-teal {
+      background: linear-gradient(180deg, #2DD4BF 0%, #0D9488 100%);
+      box-shadow:
+        0 5px 0 #115E59,
+        0 10px 18px rgba(13, 148, 136, 0.25),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+    }
 
-**Pertanyaan Diskusi:**
-1. Etika berteman apa yang dilanggar dalam kasus tersebut?
-2. Bagaimana perasaan korban jika berada di posisi tersebut?
-3. Apa saran atau tindakan yang sebaiknya dilakukan agar masalah tersebut selesai dengan baik?
+    /* Animasi mengambang lembut untuk elemen dekoratif 3D */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(2deg); }
+    }
 
----
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(7px) rotate(-2deg); }
+    }
 
-## LAMPIRAN 3: INSTRUMEN EVALUASI HASIL (ANGKET SINGKAT)
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-Beri tanda centang ($\checkmark$) pada kolom yang sesuai dengan kondisimu setelah mengikuti layanan ini:
+    .animate-float-slow {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
 
-| No | Pernyataan | Sangat Setuju | Setuju | Kurang Setuju | Tidak Setuju |
-| :--- | :--- | :---: | :---: | :---: | :---: |
-| 1 | Saya memahami pentingnya etika dalam berteman sebaya. | | | | |
-| 2 | Saya dapat membedakan mana candaan yang wajar dan mana yang menyakiti teman. | | | | |
-| 3 | Saya merasa senang dan nyaman mengikuti layanan bimbingan hari ini. | | | | |
-| 4 | Saya berkomitmen untuk lebih menghargai privasi dan perasaan teman saya. | | | | |
+    .animate-float-reverse {
+      animation: floatReverse 6.2s ease-in-out infinite;
+    }
+
+    .tab-panel-enter {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Gaya cetak bersih untuk papan komitmen kelas */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only-header {
+        display: block !important;
+      }
+      .clay-surface, .clay-card-mint, .clay-card-warm, .clay-card-coral {
+        box-shadow: none !important;
+        border: 2px solid #CBD5E1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-mint-200 selection:text-mint-700">
+
+  <!-- Dekorasi latar belakang ikon 3D mengambang (tidak menghalangi interaksi) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden z-0 no-print">
+    <!-- Chat bubble biru 3D kiri atas -->
+    <div class="hidden sm:block absolute top-24 left-6 lg:left-12 animate-float-slow opacity-90">
+      <svg class="w-14 h-14 lg:w-16 lg:h-16 drop-shadow-lg" viewBox="0 0 80 80" fill="none">
+        <rect x="10" y="14" width="60" height="42" rx="18" fill="#60A5FA"/>
+        <rect x="14" y="17" width="52" height="14" rx="8" fill="#93C5FD" opacity="0.7"/>
+        <path d="M24 56L18 68L34 56H24Z" fill="#3B82F6"/>
+        <circle cx="28" cy="35" r="4" fill="#FFFFFF"/>
+        <circle cx="40" cy="35" r="4" fill="#FFFFFF"/>
+        <circle cx="52" cy="35" r="4" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <!-- Chat heart coral 3D kanan atas -->
+    <div class="hidden sm:block absolute top-28 right-6 lg:right-14 animate-float-reverse opacity-90">
+      <svg class="w-14 h-14 lg:w-16 lg:h-16 drop-shadow-lg" viewBox="0 0 80 80" fill="none">
+        <rect x="10" y="14" width="60" height="42" rx="18" fill="#FB7185"/>
+        <rect x="14" y="17" width="52" height="14" rx="8" fill="#FDA4AF" opacity="0.7"/>
+        <path d="M56 56L62 68L46 56H56Z" fill="#E11D48"/>
+        <path d="M40 46C40 46 27 38.5 27 30.5C27 27.2 29.6 24.5 32.8 24.5C35.4 24.5 37.8 26 40 28.5C42.2 26 44.6 24.5 47.2 24.5C50.4 24.5 53 27.2 53 30.5C53 38.5 40 46 40 46Z" fill="#FFFFFF"/>
+      </svg>
+    </div>
+
+    <!-- Pensil 3D kiri bawah -->
+    <div class="hidden md:block absolute bottom-16 left-8 animate-float-reverse opacity-80">
+      <svg class="w-14 h-14 drop-shadow-md -rotate-12" viewBox="0 0 64 64" fill="none">
+        <rect x="24" y="8" width="16" height="36" rx="4" fill="#FBBF24"/>
+        <rect x="24" y="8" width="16" height="8" rx="3" fill="#FDA4AF"/>
+        <polygon points="24,44 40,44 32,58" fill="#FDE68A"/>
+        <polygon points="30,54 34,54 32,58" fill="#334155"/>
+      </svg>
+    </div>
+
+    <!-- Bintang 3D kanan bawah -->
+    <div class="hidden md:block absolute bottom-20 right-10 animate-float-slow opacity-85">
+      <svg class="w-14 h-14 drop-shadow-md rotate-12" viewBox="0 0 64 64" fill="none">
+        <path d="M32 8L39.5 23.2L56.3 25.6L44.1 37.5L47 54.2L32 46.3L17 54.2L19.9 37.5L7.7 25.6L24.5 23.2L32 8Z" fill="#FBBF24"/>
+        <path d="M32 13L37.5 24.2L49.8 26L40.9 34.7L43 47L32 41.2L21 47L23.1 34.7L14.2 26L26.5 24.2L32 13Z" fill="#FDE047"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       HEADER & NAVIGASI UTAMA RESPONSIF
+       ======================================================================= -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Identitas Aplikasi -->
+      <button onclick="switchTab('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 rounded-2xl badge-3d-teal flex items-center justify-center text-white font-display text-xl shrink-0 group-hover:scale-105 transition-transform">
+          🤝
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-display font-bold text-base sm:text-lg text-slate-800 tracking-tight">
+              Ruang Etika Sebaya
+            </span>
+            <span class="hidden sm:inline-block text-xs font-bold px-2.5 py-0.5 rounded-full bg-warm-100 text-warm-700 border border-warm-300">
+              Kelas 7 SMP
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 hidden md:block">
+            Multimedia Pembelajaran Interaktif • Pertemanan Sehat &amp; Beretika
+          </p>
+        </div>
+      </button>
+
+      <!-- Kontrol Suara & Mode Proyektor -->
+      <div class="flex items-center gap-2">
+        <button
+          id="soundToggleBtn"
+          onclick="toggleSound()"
+          aria-pressed="true"
+          title="Aktifkan atau matikan efek suara interaktif"
+          class="btn-3d-neutral px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel" class="hidden sm:inline">Suara Aktif</span>
+        </button>
+
+        <button
+          id="projectorToggleBtn"
+          onclick="toggleProjectorMode()"
+          aria-pressed="false"
+          title="Perbesar teks untuk tampilan proyektor kelas"
+          class="btn-3d-neutral px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>🖥️</span>
+          <span id="projectorLabel" class="hidden sm:inline">Mode Kelas</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bilah Navigasi Tab Utama -->
+    <nav aria-label="Navigasi Modul Pembelajaran" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3 bg-slate-100/90 p-2 rounded-2xl border border-slate-200/80">
+        <button
+          id="tab-beranda"
+          role="tab"
+          aria-selected="true"
+          onclick="switchTab('beranda')"
+          class="nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+        >
+          <span class="text-base sm:text-lg">🎯</span>
+    <!-- Bilah Navigasi Tab Utama (3 Bagian Utama) -->
+    <nav aria-label="Navigasi Modul Pembelajaran" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 bg-slate-100/90 p-2 rounded-2xl border border-slate-200/80">
+        <button
+          id="tab-beranda"
+          role="tab"
+          aria-selected="true"
+          onclick="switchTab('beranda')"
+          class="nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+        >
+          <span class="text-base sm:text-lg">🌿</span>
+          <span>1. Beranda &amp; Pengantar</span>
+        </button>
+
+        <button
+          id="tab-materi"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('materi')"
+          class="nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+        >
+          <span class="text-base sm:text-lg">🧩</span>
+          <span>2. Eksplorasi Materi</span>
+        </button>
+
+        <button
+          id="tab-pemantik-komitmen"
+          role="tab"
+          aria-selected="false"
+          onclick="switchTab('pemantik-komitmen')"
+          class="nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all"
+        >
+          <span class="text-base sm:text-lg">💡</span>
+          <span>3. Pemantik &amp; Komitmen Kelas</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Kotak Pesan Notifikasi (Pengganti alert/confirm) -->
+  <div id="toastBanner" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm w-full px-4 py-3.5 rounded-2xl clay-surface border-2 border-mint-400 text-slate-800 shadow-2xl flex items-center gap-3 no-print">
+    <span id="toastIcon" class="text-2xl shrink-0">✨</span>
+    <p id="toastMessage" class="text-xs sm:text-sm font-semibold leading-snug flex-1"></p>
+    <button onclick="hideToast()" aria-label="Tutup pemberitahuan" class="text-slate-400 hover:text-slate-700 font-bold px-1.5 cursor-pointer">✕</button>
+  </div>
+
+  <!-- =======================================================================
+       KONTEN UTAMA APLIKASI
+       ======================================================================= -->
+  <main id="appMain" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- =====================================================================
+         BAGIAN 1: BERANDA & PENGANTAR ETIKA BERTEMAN SEBAYA
+         ===================================================================== -->
+    <section id="panel-beranda" role="tabpanel" aria-labelledby="tab-beranda" class="tab-panel-enter space-y-8">
+      <!-- Banner Judul Utama Timbul -->
+      <div class="clay-surface p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-mint-100 text-mint-700 border border-mint-300 text-xs sm:text-sm font-bold mb-4 shadow-inner">
+          <span>✨</span>
+          <span>Pengantar Pertemanan Sehat • Kelas 7 SMP</span>
+        </div>
+
+        <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-tight title-3d-banner mb-3">
+          RUANG ETIKA SEBAYA
+        </h1>
+
+        <div class="inline-block badge-3d-teal text-white font-display font-bold text-base sm:text-xl lg:text-2xl px-6 sm:px-8 py-2.5 rounded-2xl tracking-wide mb-5">
+          BERTEMAN SEHAT, SALING MENGHARGAI &amp; BEREMPATI
+        </div>
+
+        <p class="max-w-3xl mx-auto text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-7">
+          Selamat datang di <strong>Ruang Etika Sebaya</strong>! Di kelas 7 SMP, pertemanan makin berwarna—baik saat ngobrol langsung di sekolah maupun berinteraksi di grup chat dan media sosial. Etika berteman membantu kita menjaga sikap saling hormat, memahami batas sehat, dan menumbuhkan empati agar setiap orang merasa nyaman dan diterima.
+        </p>
+
+        <!-- Tombol Cepat Mulai Eksplorasi atau Pemantik & Komitmen -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            onclick="playClick(); switchTab('materi')"
+            class="btn-3d-mint w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>🚀</span>
+            <span>Mulai Eksplorasi Materi</span>
+          </button>
+
+          <button
+            onclick="playClick(); switchTab('pemantik-komitmen')"
+            class="btn-3d-warm w-full sm:w-auto px-7 py-3.5 rounded-2xl font-display font-bold text-base sm:text-lg flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <span>💡</span>
+            <span>Pemantik &amp; Komitmen Kelas</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 Kartu Pengantar Inti Timbul: Makna Etika Remaja Awal, Batas Sehat, Empati Digital & Tatap Muka -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 pt-2">
+        <!-- Kartu Pengantar 1: Makna Etika Remaja Awal -->
+        <article class="clay-card-mint p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-white border-2 border-mint-300 shadow-md flex items-center justify-center shrink-0">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <circle cx="21" cy="24" r="8" fill="#FDBA74"/>
+                  <path d="M11 46C11 39.5 15.5 35 21 35C26.5 35 31 39.5 31 46V50H11V46Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+                  <circle cx="43" cy="24" r="8" fill="#FCD34D"/>
+                  <path d="M33 46C33 39.5 37.5 35 43 35C48.5 35 53 39.5 53 46V50H33V46Z" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+                  <rect x="22" y="8" width="20" height="12" rx="6" fill="#2DD4BF"/>
+                  <circle cx="28" cy="14" r="1.5" fill="#FFFFFF"/>
+                  <circle cx="32" cy="14" r="1.5" fill="#FFFFFF"/>
+                  <circle cx="36" cy="14" r="1.5" fill="#FFFFFF"/>
+                </svg>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-mint-500 text-white font-display font-bold text-xs sm:text-sm shadow">
+                Remaja Awal
+              </span>
+            </div>
+
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-3">
+              Makna Etika di Kelas 7
+            </h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+              Memasuki SMP, teman sebaya punya peran besar dalam keseharian. Etika berteman bukan sekadar tata krama kaku, melainkan sikap saling menghargai, jujur, dan peduli agar pertemanan tetap hangat meski kepribadian dan latar belakang kita beragam.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-mint-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-mint-700">Hormat &amp; saling menerima</span>
+            <button
+              onclick="playClick(); openTopicFromHome(0)"
+              class="text-xs sm:text-sm font-bold text-mint-700 hover:text-mint-600 underline underline-offset-4 cursor-pointer"
+            >
+              Eksplorasi →
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu Pengantar 2: Batas Sehat -->
+        <article class="clay-card-warm p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-white border-2 border-warm-300 shadow-md flex items-center justify-center shrink-0">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 23C32 23 24 18.2 24 13.2C24 11.1 25.6 9.5 27.6 9.5C29.3 9.5 30.8 10.5 32 12.1C33.2 10.5 34.7 9.5 36.4 9.5C38.4 9.5 40 11.1 40 13.2C40 18.2 32 23 32 23Z" fill="#FB7185"/>
+                  <rect x="8" y="31" width="14" height="10" rx="4" fill="#60A5FA"/>
+                  <rect x="42" y="31" width="14" height="10" rx="4" fill="#34D399"/>
+                  <path d="M21 34L30 41C31.8 42.4 34.3 42.2 35.8 40.5L43 34" stroke="#F59E0B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-warm-500 text-white font-display font-bold text-xs sm:text-sm shadow">
+                Batas Sehat
+              </span>
+            </div>
+
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-3">
+              Mengenal Batas Sehat
+            </h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+              Berteman dekat tetap membutuhkan batas sehat: berani mengatakan "tidak" pada hal yang merugikan atau melanggar aturan, menjaga rahasia serta barang milik teman, dan tidak memaksakan kehendak atas nama keakraban.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-warm-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-warm-700">Aman &amp; saling menghormati</span>
+            <button
+              onclick="playClick(); openTopicFromHome(1)"
+              class="text-xs sm:text-sm font-bold text-warm-700 hover:text-warm-600 underline underline-offset-4 cursor-pointer"
+            >
+              Eksplorasi →
+            </button>
+          </div>
+        </article>
+
+        <!-- Kartu Pengantar 3: Empati Digital & Tatap Muka -->
+        <article class="clay-card-coral p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-white border-2 border-coral-300 shadow-md flex items-center justify-center shrink-0">
+                <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                  <circle cx="32" cy="15" r="7.5" fill="#FDE047" stroke="#F59E0B" stroke-width="2"/>
+                  <path d="M32 10.5L33.5 13.5L36.8 14L34.4 16.3L35 19.6L32 18L29 19.6L29.6 16.3L27.2 14L30.5 13.5L32 10.5Z" fill="#F59E0B"/>
+                  <circle cx="21" cy="31" r="6.5" fill="#FDBA74"/>
+                  <path d="M12 49C12 43.5 16 40 21 40C26 40 30 43.5 30 49V52H12V49Z" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+                  <circle cx="43" cy="31" r="6.5" fill="#FCD34D"/>
+                  <path d="M34 49C34 43.5 38 40 43 40C48 40 52 43.5 52 49V52H34V49Z" fill="#FFFFFF" stroke="#E11D48" stroke-width="2.5"/>
+                </svg>
+              </div>
+              <span class="px-3.5 py-1 rounded-full bg-coral-500 text-white font-display font-bold text-xs sm:text-sm shadow">
+                Tatap Muka &amp; Digital
+              </span>
+            </div>
+
+            <h2 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-3">
+              Empati Tatap Muka &amp; Digital
+            </h2>
+            <p class="text-slate-700 font-medium text-sm sm:text-base leading-relaxed">
+              Empati berarti membayangkan perasaan teman sebelum kita bicara atau bertindak. Baik di lorong kelas maupun di kolom komentar dan grup chat, pikirkan dampaknya agar candaan tidak berubah menjadi luka.
+            </p>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-coral-200 flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-coral-700">Peka di dunia nyata &amp; maya</span>
+            <button
+              onclick="playClick(); openTopicFromHome(2)"
+              class="text-xs sm:text-sm font-bold text-coral-700 hover:text-coral-600 underline underline-offset-4 cursor-pointer"
+            >
+              Eksplorasi →
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Alur Penggunaan 3 Bagian Utama -->
+      <div class="clay-surface p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+          <div>
+            <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800">
+              Cara Menggunakan Ruang Etika Sebaya
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500">
+              Bisa dipakai untuk diskusi bersama di kelas maupun belajar mandiri dari rumah.
+            </p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 self-start sm:self-auto">
+            3 Bagian Interaktif
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <button onclick="playClick(); switchTab('beranda')" class="p-4 rounded-2xl bg-mint-50/90 border border-mint-200 text-left hover:bg-mint-100/70 transition cursor-pointer">
+            <span class="text-xs font-extrabold text-mint-700 uppercase">Bagian 1</span>
+            <p class="font-display font-bold text-slate-800 mt-1">Beranda &amp; Pengantar</p>
+            <p class="text-xs text-slate-600 mt-1">Pahami makna etika remaja awal, batas sehat, dan empati tatap muka maupun digital.</p>
+          </button>
+
+          <button onclick="playClick(); switchTab('materi')" class="p-4 rounded-2xl bg-warm-50/90 border border-warm-200 text-left hover:bg-warm-100/70 transition cursor-pointer">
+            <span class="text-xs font-extrabold text-warm-700 uppercase">Bagian 2</span>
+            <p class="font-display font-bold text-slate-800 mt-1">Eksplorasi Materi Interaktif</p>
+            <p class="text-xs text-slate-600 mt-1">Pelajari komunikasi asertif, pertemanan positif vs toxic/bullying, penyelesaian konflik damai, dan simulasi situasi.</p>
+          </button>
+
+          <button onclick="playClick(); switchTab('pemantik-komitmen')" class="p-4 rounded-2xl bg-coral-50/90 border border-coral-200 text-left hover:bg-coral-100/70 transition cursor-pointer">
+            <span class="text-xs font-extrabold text-coral-700 uppercase">Bagian 3</span>
+            <p class="font-display font-bold text-slate-800 mt-1">Pemantik &amp; Komitmen Kelas</p>
+            <p class="text-xs text-slate-600 mt-1">Jawab 3 soal pemantik berpembahasan lalu susun komitmen kelas yang bisa disimpan, disalin, atau dicetak.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 2: EKSPLORASI MATERI INTERAKTIF
+         ===================================================================== -->
+    <section id="panel-materi" role="tabpanel" aria-labelledby="tab-materi" class="hidden tab-panel-enter space-y-10">
+      <!-- Judul Seksi -->
+      <div class="clay-surface p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-mint-100 text-mint-700 mb-2">
+            Eksplorasi Materi Interaktif
+          </span>
+          <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+            3 Topik Utama Etika Berteman Sebaya
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1">
+            Klik setiap kartu materi 3D untuk melihat penjelasan, contoh nyata, dan langkah praktis untuk siswa kelas 7.
+          </p>
+        </div>
+        <button
+          onclick="playClick(); toggleAllPillars()"
+          id="toggleAllPillarsBtn"
+          class="btn-3d-neutral px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 cursor-pointer"
+        >
+          Buka Semua Detail
+        </button>
+      </div>
+
+      <!-- Grid Kartu Materi 3D Interaktif -->
+      <div id="pillarsContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-7">
+        <!-- Diisi dinamis oleh JavaScript -->
+      </div>
+
+      <!-- Perbandingan Visual: Pertemanan Sehat vs Bullying / Perilaku Toxic -->
+      <div class="clay-surface p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+          <div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Pertemanan Positif vs Bullying &amp; Perilaku Toxic
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-600">
+              Kenali perbedaannya agar kamu bisa menjaga batas sehat dan saling menguatkan.
+            </p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1 rounded-full bg-mint-100 text-mint-700 border border-mint-300">💚 Positif</span>
+            <span class="px-3 py-1 rounded-full bg-coral-100 text-coral-700 border border-coral-300">⚠️ Bullying / Toxic</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Kolom Pertemanan Positif -->
+          <div class="p-5 sm:p-6 rounded-3xl bg-mint-50/90 border-2 border-mint-200 space-y-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-mint-500 text-white flex items-center justify-center font-bold shadow">✓</span>
+              <h4 class="font-display font-bold text-lg text-mint-700">Ciri Pertemanan Positif &amp; Sehat</h4>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-600 font-bold mt-0.5">•</span>
+                <span><strong>Saling menghargai &amp; mendukung:</strong> ikut senang saat teman berprestasi dan menyemangati saat ia gagal.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-600 font-bold mt-0.5">•</span>
+                <span><strong>Aman untuk menjadi diri sendiri:</strong> tidak perlu berpura-pura atau takut ditertawakan karena perbedaan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-600 font-bold mt-0.5">•</span>
+                <span><strong>Komunikasi asertif &amp; sopan:</strong> mampu menyampaikan ketidaknyamanan dengan jelas tanpa menyakiti hati.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-mint-600 font-bold mt-0.5">•</span>
+                <span><strong>Menghormati batasan &amp; privasi:</strong> tidak menyebarkan rahasia, foto aib, atau memaksa ikut hal negatif.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Kolom Bullying & Perilaku Toxic -->
+          <div class="p-5 sm:p-6 rounded-3xl bg-coral-50/90 border-2 border-coral-200 space-y-3.5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-coral-500 text-white flex items-center justify-center font-bold shadow">!</span>
+              <h4 class="font-display font-bold text-lg text-coral-700">Tanda Bullying &amp; Perilaku Toxic</h4>
+            </div>
+            <ul class="space-y-2.5 text-sm text-slate-700">
+              <li class="flex items-start gap-2.5">
+                <span class="text-coral-600 font-bold mt-0.5">•</span>
+                <span><strong>Ejekan berulang &amp; merendahkan:</strong> mengolok fisik, nama orang tua, logat, atau kekurangan dengan dalih "cuma bercanda".</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-coral-600 font-bold mt-0.5">•</span>
+                <span><strong>Pengucilan sengaja:</strong> mendiamkan, tidak mengajak kerja kelompok, atau membuat grup khusus untuk mengejek.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-coral-600 font-bold mt-0.5">•</span>
+                <span><strong>Manipulasi &amp; tekanan:</strong> mengancam "kalau gak ikut, kamu bukan temanku" atau menyuruh menyontek/melanggar aturan.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-coral-600 font-bold mt-0.5">•</span>
+                <span><strong>Menyalahkan korban:</strong> membuat teman merasa bersalah padahal ia sedang disakiti.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Langkah Penyelesaian Konflik Damai (4 Tahap Interaktif) -->
+      <div class="clay-surface p-6 sm:p-8">
+        <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800 mb-2">
+          Langkah Penyelesaian Konflik Damai
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 mb-5">
+          Klik tiap tahap untuk melihat panduan sikap dan contoh kalimat damai yang bisa kamu praktikkan.
+        </p>
+
+        <div id="conflictStepsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- Simulasi Skenario Situasi Sehari-hari Siswa Kelas 7 -->
+      <div class="clay-card-warm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-white text-warm-700 border border-warm-300 mb-2">
+              Simulasi Situasi Sehari-hari
+            </span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Apa yang Kamu Lakukan?
+            </h3>
+            <p class="text-sm text-slate-700 mt-1">
+              Pilih skenario situasi sehari-hari siswa kelas 7 dan lihat umpan balik langsung dari pilihanmu!
+            </p>
+          </div>
+
+          <!-- Tombol Pemilih Skenario -->
+          <div id="scenarioSelector" class="flex flex-wrap gap-2">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+
+        <div id="scenarioStage" class="bg-white/95 rounded-3xl p-5 sm:p-7 border-2 border-warm-200 shadow-inner space-y-5">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         BAGIAN 3: PERTANYAAN PEMANTIK & KOMITMEN KELAS
+         ===================================================================== -->
+    <section id="panel-pemantik-komitmen" role="tabpanel" aria-labelledby="tab-pemantik-komitmen" class="hidden tab-panel-enter space-y-10">
+      <!-- Header Cetak Khusus Mode Print -->
+      <div class="hidden print-only-header text-center mb-6">
+        <h1 class="font-display font-bold text-2xl text-slate-900">KOMITMEN PERTEMANAN SEHAT — KELAS 7 SMP</h1>
+        <p class="text-sm text-slate-600">Ruang Etika Sebaya</p>
+      </div>
+
+      <!-- SUB-BAGIAN 3A: 3 PERTANYAAN PEMANTIK SINGLE CHOICE -->
+      <div class="space-y-6">
+        <div class="clay-surface p-6 sm:p-7">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-warm-100 text-warm-700 mb-2">
+                Bagian 3A • 3 Pertanyaan Pemantik Single Choice
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+                Pertanyaan Pemantik Etika Berteman Sebaya
+              </h2>
+              <p class="text-sm text-slate-600 mt-1">
+                Pilih satu jawaban (A, B, C, atau D) lalu klik <strong>Cek Jawaban</strong> untuk melihat pembahasan langsung.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 no-print">
+              <div class="px-4 py-2.5 rounded-2xl bg-mint-50 border-2 border-mint-200 text-center">
+                <span class="block text-[11px] font-bold uppercase text-mint-700">Skor</span>
+                <span id="quizScoreText" class="font-display font-bold text-xl text-mint-700">0 / 3</span>
+              </div>
+              <div class="px-4 py-2.5 rounded-2xl bg-warm-50 border-2 border-warm-200 text-center">
+                <span class="block text-[11px] font-bold uppercase text-warm-700">Progres</span>
+                <span id="quizAnsweredText" class="font-display font-bold text-xl text-warm-700">0 / 3</span>
+              </div>
+              <button
+                onclick="playClick(); resetQuiz()"
+                class="btn-3d-neutral px-4 py-3 rounded-2xl text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                ↺ Ulangi Soal
+              </button>
+            </div>
+          </div>
+
+          <!-- Bilah Progres -->
+          <div class="w-full h-3.5 rounded-full bg-slate-100 overflow-hidden border border-slate-200 no-print">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-mint-400 via-warm-400 to-coral-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Kartu Rekap Hasil Akhir (Muncul saat 3 soal sudah dicek) -->
+        <div id="quizSummaryCard" class="hidden clay-card-mint p-6 sm:p-8 text-center space-y-4 no-print">
+          <div id="quizSummaryBadge" class="text-4xl">🏆</div>
+          <h3 id="quizSummaryTitle" class="font-display font-bold text-2xl sm:text-3xl text-slate-800"></h3>
+          <p id="quizSummaryDesc" class="max-w-2xl mx-auto text-sm sm:text-base text-slate-700"></p>
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="playClick(); resetQuiz()" class="btn-3d-mint px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base cursor-pointer">
+              Ulangi 3 Soal
+            </button>
+            <a href="#builder-komitmen" onclick="playClick()" class="btn-3d-warm px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base inline-flex items-center cursor-pointer">
+              Susun Komitmen Kelas ↓
+            </a>
+          </div>
+        </div>
+
+        <!-- Daftar 3 Pertanyaan Pemantik -->
+        <div id="quizContainer" class="space-y-6 no-print">
+          <!-- Diisi oleh JavaScript -->
+        </div>
+      </div>
+
+      <!-- SUB-BAGIAN 3B: BUILDER KOMITMEN KELAS INTERAKTIF -->
+      <div id="builder-komitmen" class="space-y-6 pt-2">
+        <div class="clay-surface p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-coral-100 text-coral-700 mb-2">
+                Bagian 3B • Builder Komitmen Kelas Interaktif
+              </span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-slate-800">
+                Susun &amp; Tempel Komitmen Kelas
+              </h2>
+              <p class="text-sm sm:text-base text-slate-600 mt-1">
+                Buat komitmen pertemanan sehat bersama teman sekelas atau secara mandiri. Otomatis tersimpan di <em>localStorage</em> dan siap disalin atau dicetak.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5 no-print">
+              <button
+                onclick="playClick(); copyCommitments()"
+                class="btn-3d-mint px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>📋</span>
+                <span>Salin Komitmen</span>
+              </button>
+              <button
+                onclick="playClick(); window.print()"
+                class="btn-3d-warm px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>🖨️</span>
+                <span>Cetak</span>
+              </button>
+              <button
+                onclick="playClick(); resetCommitments()"
+                class="btn-3d-neutral px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>↺</span>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Form Builder Komitmen Kelas -->
+          <form id="commitmentForm" onsubmit="handleAddCommitment(event)" class="bg-slate-50/90 p-5 sm:p-6 rounded-3xl border-2 border-slate-200/90 space-y-4 no-print">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="studentNameInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Nama / Kelompok / Kelas
+                </label>
+                <input
+                  id="studentNameInput"
+                  type="text"
+                  maxlength="45"
+                  placeholder="Contoh: Kelas 7A atau Nabila &amp; Kelompok 2"
+                  class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-mint-500 focus:outline-none text-sm font-medium text-slate-800"
+                />
+              </div>
+
+              <div>
+                <label for="commitmentCategorySelect" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Fokus Komitmen
+                </label>
+                <select
+                  id="commitmentCategorySelect"
+                  class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-mint-500 focus:outline-none text-sm font-semibold text-slate-800 cursor-pointer"
+                >
+                  <option value="Komunikasi Asertif & Sopan">💬 Komunikasi Asertif &amp; Sopan</option>
+                  <option value="Anti Bullying & Perilaku Toxic">🛡️ Anti Bullying &amp; Perilaku Toxic</option>
+                  <option value="Penyelesaian Konflik Damai">🕊️ Penyelesaian Konflik Damai</option>
+                  <option value="Empati Tatap Muka & Digital">🤝 Empati Tatap Muka &amp; Digital</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="commitmentColorSelect" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                  Warna Kartu Timbul
+                </label>
+                <select
+                  id="commitmentColorSelect"
+                  class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-mint-500 focus:outline-none text-sm font-semibold text-slate-800 cursor-pointer"
+                >
+                  <option value="mint">🌿 Hijau Mint Lembut</option>
+                  <option value="warm">☀️ Kuning Hangat</option>
+                  <option value="coral">🌸 Coral / Merah Muda Lembut</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="commitmentTextInput" class="block text-xs font-extrabold uppercase tracking-wide text-slate-700 mb-1.5">
+                Isi Komitmen Kelas / Pribadi
+              </label>
+              <textarea
+                id="commitmentTextInput"
+                rows="2"
+                maxlength="220"
+                placeholder="Contoh: Kami berkomitmen berbicara asertif tanpa mengejek, menjaga privasi grup chat, dan menyelesaikan selisih paham dengan damai."
+                class="w-full px-4 py-3 rounded-2xl bg-white border-2 border-slate-200 focus:border-mint-500 focus:outline-none text-sm font-medium text-slate-800"
+              ></textarea>
+            </div>
+
+            <!-- Preset Komitmen Cepat -->
+            <div>
+              <span class="block text-xs font-bold text-slate-500 mb-2">
+                Klik template komitmen cepat di bawah untuk mengisi otomatis:
+              </span>
+              <div id="presetChipsContainer" class="flex flex-wrap gap-2">
+                <!-- Diisi oleh JavaScript -->
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-1">
+              <button
+                type="submit"
+                class="btn-3d-coral w-full sm:w-auto px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>📌</span>
+                <span>Tambahkan ke Komitmen Kelas</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Papan Komitmen Kelas -->
+        <div>
+          <div class="flex items-center justify-between gap-3 mb-4 px-1">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-slate-800">
+              Daftar Komitmen Kelas (<span id="commitmentCount">0</span>)
+            </h3>
+            <span class="text-xs font-semibold text-slate-500">
+              Tersimpan otomatis di localStorage
+            </span>
+          </div>
+
+          <div id="commitmentBoard" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Diisi oleh JavaScript -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer Ringkas -->
+  <footer class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 mt-6 text-center text-xs text-slate-500 no-print">
+    <p>
+      Ruang Etika Sebaya • Media Pembelajaran Interaktif Kelas 7 SMP — Tumbuh bersama dengan rasa hormat, empati, dan keberanian berbuat baik.
+    </p>
+  </footer>
+
+  <!-- =======================================================================
+       LOGIKA INTERAKTIF APLIKASI (JAVASCRIPT)
+       ======================================================================= -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. EFEK SUARA (TONE.JS), MODE PROYEKTOR & NOTIFIKASI TOAST
+    // -----------------------------------------------------------------------
+    let soundEnabled = true;
+    let projectorMode = false;
+    let toastTimeout = null;
+
+    async function ensureAudioStarted() {
+      if (!soundEnabled || typeof Tone === 'undefined') return false;
+      try {
+        if (Tone.context.state !== 'running') {
+          await Tone.start();
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function playClick() {
+      if (!(await ensureAudioStarted())) return;
+      try {
+        const synth = new Tone.Synth({
+          oscillator: { type: 'sine' },
+          envelope: { attack: 0.005, decay: 0.05, sustain: 0, release: 0.06 }
+        }).toDestination();
+        synth.volume.value = -16;
+        synth.triggerAttackRelease('C6', '32n');
+        setTimeout(() => synth.dispose(), 200);
+      } catch (_) {}
+    }
+
+    async function playSuccessChime() {
+      if (!(await ensureAudioStarted())) return;
+      try {
+        const synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.18 }
+        }).toDestination();
+        synth.volume.value = -14;
+        const now = Tone.now();
+        synth.triggerAttackRelease('E5', '16n', now);
+        synth.triggerAttackRelease('G5', '16n', now + 0.08);
+        synth.triggerAttackRelease('C6', '8n', now + 0.16);
+        setTimeout(() => synth.dispose(), 600);
+      } catch (_) {}
+    }
+
+    async function playSoftAlert() {
+      if (!(await ensureAudioStarted())) return;
+      try {
+        const synth = new Tone.Synth({
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.01, decay: 0.12, sustain: 0, release: 0.12 }
+        }).toDestination();
+        synth.volume.value = -15;
+        synth.triggerAttackRelease('A4', '16n');
+        setTimeout(() => synth.dispose(), 300);
+      } catch (_) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      const btn = document.getElementById('soundToggleBtn');
+      if (btn) btn.setAttribute('aria-pressed', String(soundEnabled));
+      if (icon) icon.textContent = soundEnabled ? '🔊' : '🔇';
+      if (label) label.textContent = soundEnabled ? 'Suara Aktif' : 'Suara Mati';
+      if (soundEnabled) {
+        playClick();
+        showToast('🔊', 'Efek suara interaktif diaktifkan.');
+      } else {
+        showToast('🔇', 'Efek suara dimatikan.');
+      }
+    }
+
+    function toggleProjectorMode() {
+      projectorMode = !projectorMode;
+      const mainEl = document.getElementById('appMain');
+      const btn = document.getElementById('projectorToggleBtn');
+      const label = document.getElementById('projectorLabel');
+      if (btn) btn.setAttribute('aria-pressed', String(projectorMode));
+      if (mainEl) {
+        mainEl.classList.toggle('text-lg', projectorMode);
+      }
+      if (label) label.textContent = projectorMode ? 'Kelas Aktif' : 'Mode Kelas';
+      playClick();
+      showToast(
+        '🖥️',
+        projectorMode ? 'Mode Kelas (teks lebih besar) diaktifkan.' : 'Kembali ke ukuran teks normal.'
+      );
+    }
+
+    function showToast(icon, message) {
+      const banner = document.getElementById('toastBanner');
+      const iconEl = document.getElementById('toastIcon');
+      const msgEl = document.getElementById('toastMessage');
+      if (!banner || !iconEl || !msgEl) return;
+
+      iconEl.textContent = icon;
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        hideToast();
+      }, 3200);
+    }
+
+    function hideToast() {
+      const banner = document.getElementById('toastBanner');
+      if (banner) banner.classList.add('hidden');
+      if (toastTimeout) {
+        clearTimeout(toastTimeout);
+        toastTimeout = null;
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVIGASI TAB UTAMA (3 BAGIAN UTAMA)
+    // -----------------------------------------------------------------------
+    const TAB_IDS = ['beranda', 'materi', 'pemantik-komitmen'];
+
+    function switchTab(tabName) {
+      if (!TAB_IDS.includes(tabName)) return;
+
+      TAB_IDS.forEach((id) => {
+        const tabBtn = document.getElementById(`tab-${id}`);
+        const panel = document.getElementById(`panel-${id}`);
+        const isActive = id === tabName;
+
+        tabBtn.setAttribute('aria-selected', String(isActive));
+        if (isActive) {
+          tabBtn.className =
+            'nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all btn-3d-mint';
+          panel.classList.remove('hidden');
+          panel.classList.remove('tab-panel-enter');
+          void panel.offsetWidth;
+          panel.classList.add('tab-panel-enter');
+        } else {
+          tabBtn.className =
+            'nav-tab-btn px-3 sm:px-4 py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition-all bg-white/75 text-slate-600 hover:bg-white hover:text-slate-900 border border-slate-200/80';
+          panel.classList.add('hidden');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. DATA & LOGIKA EKSPLORASI MATERI (3 TOPIK UTAMA + KONFLIK + SIMULASI)
+    // -----------------------------------------------------------------------
+    const PILLARS_DATA = [
+      {
+        id: 'topik-1',
+        number: 'Materi 01',
+        title: 'Komunikasi Asertif',
+        summary: 'Menyampaikan pikiran, perasaan, dan batasan secara jujur, jelas, dan sopan tanpa merendahkan orang lain maupun mengorbankan diri sendiri.',
+        theme: 'mint',
+        badge: '💬 Bicara Jelas & Santun',
+        examples: [
+          {
+            place: 'Di Kelas & Diskusi',
+            detail: 'Mengungkapkan pendapat dengan santun: "Menurutku ide itu menarik, tapi bagaimana kalau kita cek dulu waktunya?"'
+          },
+          {
+            place: 'Menolak Ajakan Kurang Tepat',
+            detail: 'Menolak dengan tegas dan ramah: "Maaf ya, aku gak bisa ikut kalau harus menyontek. Yuk belajar bareng setelah ini."'
+          },
+          {
+            place: 'Mengatur Batas Waktu & Privasi',
+            detail: 'Menyampaikan batas dengan jelas: "Aku mau istirahat sebentar dulu ya, nanti sore baru aku balas chat-nya."'
+          }
+        ]
+      },
+      {
+        id: 'topik-2',
+        number: 'Materi 02',
+        title: 'Pertemanan Positif vs Bullying & Toxic',
+        summary: 'Membedakan pertemanan yang saling menyemangati dan menghormati dari perilaku bullying serta sikap toxic yang merugikan.',
+        theme: 'warm',
+        badge: '🛡️ Sehat vs Toxic',
+        examples: [
+          {
+            place: 'Candaan vs Bullying',
+            detail: 'Pertemanan positif saling tertawa bersama secara setara; bullying merendahkan, mengolok berulang, atau membuat teman terluka.'
+          },
+          {
+            place: 'Dukungan vs Perilaku Toxic',
+            detail: 'Teman positif ikut senang saat kita berhasil; perilaku toxic sering menuntut, memanipulasi, mengucilkan, atau menyalahkan.'
+          },
+          {
+            place: 'Di Grup Chat & Media Sosial',
+            detail: 'Pertemanan sehat menjaga privasi; perilaku toxic menyebar foto/chat tanpa izin atau memancing keributan.'
+          }
+        ]
+      },
+      {
+        id: 'topik-3',
+        number: 'Materi 03',
+        title: 'Penyelesaian Konflik Damai',
+        summary: 'Mengatasi selisih paham atau salah sangka dengan kepala dingin, mendengarkan dua sisi, dan mencari solusi yang adil.',
+        theme: 'coral',
+        badge: '🕊️ Damai & Solutif',
+        examples: [
+          {
+            place: 'Salah Paham Obrolan',
+            detail: 'Klarifikasi langsung dengan bahasa tenang: "Tadi aku ngerasa tersinggung sama kalimatmu, maksudmu gimana ya?"'
+          },
+          {
+            place: 'Pembagian Tugas Kelompok',
+            detail: 'Membahas ulang pembagian peran secara terbuka dan adil agar tidak ada yang merasa terbebani sendirian.'
+          },
+          {
+            place: 'Kapan Melibatkan Orang Dewasa',
+            detail: 'Segera cerita ke wali kelas, guru BK, atau orang tua bila konflik memicu ancaman, pengucilan berat, atau perundungan.'
+          }
+        ]
+      }
+    ];
+
+    const expandedPillars = new Set([0]);
+
+    function renderPillars() {
+      const container = document.getElementById('pillarsContainer');
+      container.innerHTML = '';
+
+      PILLARS_DATA.forEach((pillar, idx) => {
+        const isOpen = expandedPillars.has(idx);
+        const cardClass =
+          pillar.theme === 'mint'
+            ? 'clay-card-mint'
+            : pillar.theme === 'warm'
+            ? 'clay-card-warm'
+            : 'clay-card-coral';
+
+        const pillBadgeClass =
+          pillar.theme === 'mint'
+            ? 'bg-mint-500 text-white'
+            : pillar.theme === 'warm'
+            ? 'bg-warm-500 text-white'
+            : 'bg-coral-500 text-white';
+
+        const subCardBorder =
+          pillar.theme === 'mint'
+            ? 'border-mint-200 bg-white/90'
+            : pillar.theme === 'warm'
+            ? 'border-warm-200 bg-white/90'
+            : 'border-coral-200 bg-white/90';
+
+        const article = document.createElement('article');
+        article.className = `${cardClass} p-6 flex flex-col justify-between`;
+
+        const examplesHtml = pillar.examples
+          .map(
+            (ex) => `
+            <div class="p-3.5 rounded-2xl border ${subCardBorder} shadow-sm">
+              <div class="text-xs font-extrabold uppercase tracking-wide text-slate-500 mb-1">
+                📍 ${escapeHtml(ex.place)}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                ${escapeHtml(ex.detail)}
+              </p>
+            </div>
+          `
+          )
+          .join('');
+
+        article.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold ${pillBadgeClass} shadow">
+                ${pillar.number} • ${pillar.badge}
+              </span>
+              <span class="text-xs font-bold text-slate-500">
+                ${isOpen ? 'Terbuka' : 'Klik untuk buka'}
+              </span>
+            </div>
+
+            <h3 class="font-display font-bold text-xl text-slate-800 mb-2">
+              ${pillar.title}
+            </h3>
+            <p class="text-sm text-slate-700 leading-relaxed mb-4">
+              ${pillar.summary}
+            </p>
+
+            <button
+              onclick="playClick(); togglePillar(${idx})"
+              aria-expanded="${String(isOpen)}"
+              class="w-full py-2.5 px-4 rounded-xl bg-white/90 hover:bg-white border border-slate-200/90 text-xs sm:text-sm font-bold text-slate-800 flex items-center justify-between shadow-sm transition cursor-pointer"
+            >
+              <span>Contoh &amp; Panduan Praktik</span>
+              <span class="text-base transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}">▾</span>
+            </button>
+
+            ${
+              isOpen
+                ? `<div class="mt-4 space-y-2.5 tab-panel-enter">${examplesHtml}</div>`
+                : ''
+            }
+          </div>
+        `;
+
+        container.appendChild(article);
+      });
+
+      const toggleAllBtn = document.getElementById('toggleAllPillarsBtn');
+      if (expandedPillars.size === PILLARS_DATA.length) {
+        toggleAllBtn.textContent = 'Tutup Semua Detail';
+      } else {
+        toggleAllBtn.textContent = 'Buka Semua Detail';
+      }
+    }
+
+    function togglePillar(index) {
+      if (expandedPillars.has(index)) {
+        expandedPillars.delete(index);
+      } else {
+        expandedPillars.add(index);
+      }
+      renderPillars();
+    }
+
+    function toggleAllPillars() {
+      if (expandedPillars.size === PILLARS_DATA.length) {
+        expandedPillars.clear();
+      } else {
+        PILLARS_DATA.forEach((_, i) => expandedPillars.add(i));
+      }
+      renderPillars();
+    }
+
+    function openTopicFromHome(index) {
+      expandedPillars.add(index);
+      renderPillars();
+      switchTab('materi');
+    }
+
+    // Langkah penyelesaian konflik damai
+    const CONFLICT_STEPS = [
+      {
+        step: '1. Tenangkan Diri',
+        tag: 'Jeda Emosi',
+        tip: 'Tarik napas pelan sebelum membalas pesan atau ucapan agar tidak terbawa amarah.',
+        example: '“Aku tarik napas dulu ya biar ngobrolnya tenang dan gak salah paham.”'
+      },
+      {
+        step: '2. Sampaikan Perasaan ("Aku...")',
+        tag: 'Komunikasi Asertif',
+        tip: 'Jelaskan apa yang membuatmu tidak nyaman dengan bahasa sopan tanpa menyerang pribadi.',
+        example: '“Aku ngerasa kurang nyaman waktu namaku dijadikan bahan candaan di grup.”'
+      },
+      {
+        step: '3. Dengarkan Sisi Teman',
+        tag: 'Empati Aktif',
+        tip: 'Beri kesempatan teman menjelaskan maksudnya tanpa langsung memotong pembicaraan.',
+        example: '“Oh, begitu maksudmu. Makasih ya udah mau cerita jujur.”'
+      },
+      {
+        step: '4. Cari Solusi & Minta Bantuan',
+        tag: 'Kesepakatan Damai',
+        tip: 'Sepakati batasan ke depan, dan libatkan wali kelas atau guru BK jika konflik berlanjut.',
+        example: '“Ke depan kita sepakat ya saling mengingatkan baik-baik. Kalau perlu, kita minta bantuan wali kelas.”'
+      }
+    ];
+
+    let activeConflictStep = 0;
+
+    function renderConflictSteps() {
+      const container = document.getElementById('conflictStepsContainer');
+      container.innerHTML = '';
+
+      CONFLICT_STEPS.forEach((item, idx) => {
+        const isSelected = idx === activeConflictStep;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => {
+          playClick();
+          activeConflictStep = idx;
+          renderConflictSteps();
+        };
+        card.className = `p-4 rounded-2xl text-left border-2 transition cursor-pointer ${
+          isSelected
+            ? 'bg-mint-50 border-mint-500 shadow-md -translate-y-0.5'
+            : 'bg-white border-slate-200 hover:border-mint-300'
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full ${
+              isSelected ? 'bg-mint-500 text-white' : 'bg-slate-100 text-slate-600'
+            }">${item.tag}</span>
+          </div>
+          <h4 class="font-display font-bold text-base text-slate-800 mb-1">${item.step}</h4>
+          <p class="text-xs text-slate-600 leading-relaxed mb-2.5">${item.tip}</p>
+          <div class="p-2.5 rounded-xl bg-white/90 border border-slate-200/80 text-xs italic text-slate-700">
+            ${item.example}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    // Simulasi skenario situasi sehari-hari siswa kelas 7
+    const SCENARIOS = [
+      {
+        id: 'ejekan-grup',
+        title: 'Ejekan di Grup Kelas',
+        badge: 'Grup Chat Kelas 7',
+        situation:
+          'Di grup chat kelas, beberapa teman mulai mengejek cara bicara atau nama orang tua salah satu teman sambil mengirim stiker tertawa.',
+        options: [
+          {
+            text: 'Ikut mengirim stiker tertawa agar dianggap seru dan kompak oleh teman-teman.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Ikut menertawakan membuat ejekan makin menyakitkan bagi teman yang disasar dan menormalisasi perilaku tidak sehat di ruang digital.'
+          },
+          {
+            text: 'Mengingatkan dengan sopan agar berhenti mengejek dan mengajak menjaga obrolan tetap saling menghargai.',
+            isBest: true,
+            feedback:
+              'Umpan balik positif: Ini contoh komunikasi asertif! Kamu bersikap sopan namun jelas sehingga membantu menghentikan ejekan dan menjaga rasa aman di kelas.'
+          },
+          {
+            text: 'Menyebarkan tangkapan layar ejekan itu ke grup lain untuk dibahas diam-diam.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Menyebarkan ulang ejekan melanggar privasi dan memperluas dampak negatif. Jika situasi memanas, lebih tepat melapor ke guru/wali kelas.'
+          }
+        ]
+      },
+      {
+        id: 'ajakan-menyontek',
+        title: 'Ajakan Menyontek',
+        badge: 'Saat Ulangan / Tugas',
+        situation:
+          'Saat ulangan harian berlangsung, teman sebangku berbisik meminta jawabanmu dan berkata, "Ayolah, kita kan sahabat, bantu dikit biar sama-sama aman."',
+        options: [
+          {
+            text: 'Memberikan jawaban secara diam-diam karena takut persahabatan renggang.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Pertemanan yang sehat tidak menuntut kita melanggar kejujuran. Kamu bisa menolak secara baik-baik dan tetap berteman dengan hangat.'
+          },
+          {
+            text: 'Menolak dengan halus saat ulangan dan menawarkan belajar bersama setelah jam pelajaran.',
+            isBest: true,
+            feedback:
+              'Umpan balik positif: Keren! Kamu menjaga batas sehat dan kejujuran sekaligus menunjukkan kepedulian nyata dengan mengajak belajar bersama di waktu yang tepat.'
+          },
+          {
+            text: 'Memarahinya dengan keras di depan semua orang.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Menolak tidak perlu dilakukan dengan mempermalukan teman. Sikap tenang dan jelas jauh lebih efektif.'
+          }
+        ]
+      },
+      {
+        id: 'teman-menyendiri',
+        title: 'Teman yang Menyendiri',
+        badge: 'Istirahat & Kerja Kelompok',
+        situation:
+          'Beberapa hari ini seorang teman yang pendiam selalu duduk sendirian saat istirahat dan belum diajak masuk kelompok diskusi.',
+        options: [
+          {
+            text: 'Menyapa ramah dan mengajaknya bergabung ke kelompok atau duduk bersama saat istirahat.',
+            isBest: true,
+            feedback:
+              'Umpan balik positif: Sapaan ramah dan ajakan terbuka mencegah pengucilan serta menumbuhkan empati nyata di lingkungan kelas 7.'
+          },
+          {
+            text: 'Mengabaikannya karena sudah merasa nyaman dengan lingkaran teman lama.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Punya teman dekat itu wajar, namun bersikap terbuka dan inklusif membantu teman lain merasa diterima.'
+          },
+          {
+            text: 'Membuat tebakan atau julukan aneh tentang dirinya bersama teman lain.',
+            isBest: false,
+            feedback:
+              'Umpan balik: Menebak atau memberi julukan tanpa mengenal lebih jauh berisiko memunculkan bullying dan salah sangka.'
+          }
+        ]
+      }
+    ];
+
+    let activeScenarioIndex = 0;
+    let selectedScenarioChoice = null;
+
+    function selectScenario(index) {
+      playClick();
+      activeScenarioIndex = index;
+      selectedScenarioChoice = null;
+      renderScenario();
+    }
+
+    function chooseScenarioOption(optIndex) {
+      selectedScenarioChoice = optIndex;
+      const opt = SCENARIOS[activeScenarioIndex].options[optIndex];
+      if (opt.isBest) {
+        playSuccessChime();
+      } else {
+        playSoftAlert();
+      }
+      renderScenario();
+    }
+
+    function renderScenario() {
+      const selector = document.getElementById('scenarioSelector');
+      const stage = document.getElementById('scenarioStage');
+
+      selector.innerHTML = SCENARIOS.map((sc, idx) => {
+        const active = idx === activeScenarioIndex;
+        return `
+          <button
+            type="button"
+            onclick="selectScenario(${idx})"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold border-2 transition cursor-pointer ${
+              active
+                ? 'bg-warm-500 text-white border-warm-600 shadow'
+                : 'bg-white text-slate-700 border-warm-200 hover:bg-warm-50'
+            }"
+          >
+            ${escapeHtml(sc.title)}
+          </button>
+        `;
+      }).join('');
+
+      const current = SCENARIOS[activeScenarioIndex];
+      const chosen =
+        selectedScenarioChoice !== null ? current.options[selectedScenarioChoice] : null;
+
+      stage.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-mint-100 text-mint-700">
+            📍 ${escapeHtml(current.badge)}
+          </span>
+          <span class="text-xs font-semibold text-slate-500">
+            Skenario ${activeScenarioIndex + 1} dari ${SCENARIOS.length}
+          </span>
+        </div>
+
+        <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+          ${escapeHtml(current.situation)}
+        </p>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-extrabold uppercase tracking-wide text-slate-500">
+            Pilih responsmu:
+          </p>
+          ${current.options
+            .map((opt, idx) => {
+              const isSelected = selectedScenarioChoice === idx;
+              let btnStyle =
+                'bg-slate-50 hover:bg-mint-50/70 border-slate-200 text-slate-800';
+
+              if (isSelected) {
+                btnStyle = opt.isBest
+                  ? 'bg-mint-50 border-mint-500 text-slate-900 ring-2 ring-mint-300'
+                  : 'bg-coral-50 border-coral-400 text-slate-900 ring-2 ring-coral-200';
+              }
+
+              return `
+                <button
+                  type="button"
+                  onclick="chooseScenarioOption(${idx})"
+                  class="w-full p-4 rounded-2xl border-2 text-left text-xs sm:text-sm font-semibold flex items-start gap-3 transition cursor-pointer ${btnStyle}"
+                >
+                  <span class="w-6 h-6 rounded-full bg-white border border-slate-300 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">
+                    ${String.fromCharCode(65 + idx)}
+                  </span>
+                  <span class="leading-relaxed">${escapeHtml(opt.text)}</span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+
+        ${
+          chosen
+            ? `
+          <div class="p-4 sm:p-5 rounded-2xl border-2 tab-panel-enter ${
+            chosen.isBest
+              ? 'bg-mint-50 border-mint-300 text-slate-800'
+              : 'bg-warm-50 border-warm-300 text-slate-800'
+          }">
+            <div class="flex items-center gap-2 font-display font-bold text-base mb-1 ${
+              chosen.isBest ? 'text-mint-700' : 'text-warm-700'
+            }">
+              <span>${chosen.isBest ? '🌟 Respons Sehat & Beretika' : '💡 Mari Kita Tinjau Kembali'}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">
+              ${escapeHtml(chosen.feedback)}
+            </p>
+          </div>
+        `
+            : ''
+        }
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. PERTANYAAN PEMANTIK (3 SOAL SINGLE CHOICE)
+    // -----------------------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        id: 1,
+        topicTag: 'Komunikasi Asertif & Batas Sehat',
+        question:
+          'Saat teman mengajakmu menyebarkan foto lucu teman lain yang sedang tertidur di kelas ke grup chat, sikap komunikasi asertif yang paling tepat adalah...',
+        options: {
+          A: 'Ikut mengirimkannya asal diberi caption bercanda supaya tidak canggung',
+          B: 'Menolak dengan sopan dan jelas bahwa menyebar foto tanpa izin tidak baik serta mengajak menjaga privasi teman',
+          C: 'Diam saja meski merasa tidak setuju karena takut dijauhi teman dekat',
+          D: 'Membalas dengan mengunggah foto aib pengajak ke grup lain'
+        },
+        correct: 'B',
+        explanation:
+          'Jawaban B mencerminkan komunikasi asertif dan batas sehat: menolak secara jelas serta sopan, menjaga privasi/martabat teman, dan tidak membalas dengan tindakan merugikan.'
+      },
+      {
+        id: 2,
+        topicTag: 'Pertemanan Positif vs Bullying & Toxic',
+        question:
+          'Manakah situasi yang paling menunjukkan perbedaan jelas antara pertemanan positif dan perilaku toxic/bullying di lingkungan SMP?',
+        options: {
+          A: 'Pertemanan positif saling menyemangati saat salah satu kesulitan belajar, sedangkan perilaku toxic menekan, mengejek berulang, atau mengucilkan',
+          B: 'Pertemanan positif selalu setuju pada semua hal tanpa pernah berbeda pendapat',
+          C: 'Perilaku toxic hanya terjadi jika ada pukulan fisik di depan guru',
+          D: 'Pertemanan positif berarti selalu menuruti permintaan teman meskipun merugikan diri sendiri'
+        },
+        correct: 'A',
+        explanation:
+          'Jawaban A tepat karena pertemanan positif ditandai dukungan saling menghormati, sedangkan bullying atau perilaku toxic mencakup tekanan emosional, ejekan berulang, manipulasi, maupun pengucilan—baik secara fisik maupun verbal/digital.'
+      },
+      {
+        id: 3,
+        topicTag: 'Penyelesaian Konflik Damai',
+        question:
+          'Ketika terjadi salah paham dengan teman sekelas setelah diskusi kelompok, langkah penyelesaian konflik damai yang paling bijak adalah...',
+        options: {
+          A: 'Mendiamkannya berhari-hari dan menyindirnya lewat status media sosial',
+          B: 'Mengajak bicara dengan tenang setelah emosi reda, menyampaikan perasaan secara jujur, mendengarkan penjelasannya, dan mencari jalan keluar bersama',
+          C: 'Menyalahkan seluruh anggota kelompok agar terlihat tidak bersalah',
+          D: 'Menunggu hingga teman tersebut meminta maaf duluan dengan cara merendahkan diri'
+        },
+        correct: 'B',
+        explanation:
+          'Jawaban B menggambarkan penyelesaian konflik secara damai: menenangkan diri, berdialog terbuka tanpa menyudutkan, mendengarkan perspektif teman, dan menyepakati solusi bersama.'
+      }
+    ];
+
+    const quizState = QUIZ_QUESTIONS.map(() => ({
+      selected: null,
+      checked: false
+    }));
+
+    function selectQuizOption(qIndex, letter) {
+      if (quizState[qIndex].checked) return;
+      playClick();
+      quizState[qIndex].selected = letter;
+      renderQuiz();
+    }
+
+    function checkQuizAnswer(qIndex) {
+      const state = quizState[qIndex];
+      if (!state.selected) {
+        playSoftAlert();
+        showToast('💡', 'Pilih salah satu opsi (A, B, C, atau D) terlebih dahulu ya.');
+        return;
+      }
+
+      state.checked = true;
+      const isCorrect = state.selected === QUIZ_QUESTIONS[qIndex].correct;
+      if (isCorrect) {
+        playSuccessChime();
+        showToast('🎉', 'Jawabanmu tepat! Baca pembahasannya di bawah.');
+      } else {
+        playSoftAlert();
+        showToast('📘', 'Belum tepat. Yuk simak pembahasan singkatnya!');
+      }
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      quizState.forEach((s) => {
+        s.selected = null;
+        s.checked = false;
+      });
+      renderQuiz();
+      showToast('↺', '3 pertanyaan pemantik telah diulang dari awal.');
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      let score = 0;
+      let checkedCount = 0;
+
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        const st = quizState[idx];
+        const isCorrect = st.checked && st.selected === q.correct;
+        if (st.checked) {
+          checkedCount++;
+          if (isCorrect) score++;
+        }
+
+        const card = document.createElement('article');
+        card.className = 'clay-surface p-6 sm:p-7 space-y-4';
+
+        const optionsHtml = ['A', 'B', 'C', 'D']
+          .map((letter) => {
+            const text = q.options[letter];
+            const isSelected = st.selected === letter;
+            const isRightAnswer = q.correct === letter;
+
+            let optionStyle =
+              'bg-white hover:bg-slate-50 border-slate-200 text-slate-800';
+            let badgeStyle =
+              'bg-slate-100 text-slate-700 border-slate-300';
+            let statusIcon = '';
+
+            if (!st.checked && isSelected) {
+              optionStyle =
+                'bg-mint-50 border-mint-500 text-slate-900 ring-2 ring-mint-200';
+              badgeStyle =
+                'bg-mint-500 text-white border-mint-600';
+            } else if (st.checked) {
+              if (isRightAnswer) {
+                optionStyle =
+                  'bg-mint-50 border-mint-500 text-slate-900 ring-2 ring-mint-200';
+                badgeStyle =
+                  'bg-mint-600 text-white border-mint-700';
+                statusIcon = '<span class="ml-auto font-extrabold text-mint-700">✓ Benar</span>';
+              } else if (isSelected && !isRightAnswer) {
+                optionStyle =
+                  'bg-coral-50 border-coral-400 text-slate-900 ring-2 ring-coral-200';
+                badgeStyle =
+                  'bg-coral-500 text-white border-coral-600';
+                statusIcon = '<span class="ml-auto font-extrabold text-coral-700">✕ Pilihanmu</span>';
+              } else {
+                optionStyle =
+                  'bg-slate-50/70 border-slate-200/70 text-slate-500 opacity-80';
+              }
+            }
+
+            return `
+              <button
+                type="button"
+                ${st.checked ? 'disabled' : ''}
+                onclick="selectQuizOption(${idx}, '${letter}')"
+                class="w-full p-4 rounded-2xl border-2 text-left flex items-center gap-3.5 transition ${
+                  st.checked ? 'cursor-default' : 'cursor-pointer'
+                } ${optionStyle}"
+              >
+                <span class="w-8 h-8 rounded-xl border font-display font-bold text-sm flex items-center justify-center shrink-0 ${badgeStyle}">
+                  ${letter}
+                </span>
+                <span class="text-xs sm:text-sm md:text-base font-medium leading-snug flex-1">
+                  ${escapeHtml(text)}
+                </span>
+                ${statusIcon}
+              </button>
+            `;
+          })
+          .join('');
+
+        const explanationHtml = st.checked
+          ? `
+            <div class="p-4 sm:p-5 rounded-2xl border-2 tab-panel-enter ${
+              isCorrect
+                ? 'bg-mint-50 border-mint-300 text-slate-800'
+                : 'bg-warm-50 border-warm-300 text-slate-800'
+            }">
+              <div class="flex items-center gap-2 font-display font-bold text-sm sm:text-base mb-1.5 ${
+                isCorrect ? 'text-mint-700' : 'text-warm-700'
+              }">
+                <span>${isCorrect ? '🌟 Tepat! Pembahasan:' : '💡 Pembahasan:'}</span>
+              </div>
+              <p class="text-xs sm:text-sm leading-relaxed text-slate-700">
+                ${escapeHtml(q.explanation)}
+              </p>
+            </div>
+          `
+          : '';
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-mint-100 text-mint-700">
+              ${escapeHtml(q.topicTag)}
+            </span>
+            <span class="text-xs font-bold text-slate-400">
+              Soal ${idx + 1} dari ${QUIZ_QUESTIONS.length}
+            </span>
+          </div>
+
+          <h3 class="font-display font-bold text-lg sm:text-xl text-slate-800 leading-snug">
+            ${escapeHtml(q.question)}
+          </h3>
+
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span class="text-xs font-semibold text-slate-500">
+              ${
+                st.checked
+                  ? isCorrect
+                    ? 'Status: Terjawab Benar'
+                    : `Status: Jawaban tepat adalah ${q.correct}`
+                  : st.selected
+                  ? `Opsi ${st.selected} dipilih — klik Cek Jawaban`
+                  : 'Belum memilih jawaban'
+              }
+            </span>
+
+            ${
+              !st.checked
+                ? `
+              <button
+                type="button"
+                onclick="checkQuizAnswer(${idx})"
+                class="btn-3d-mint px-5 py-2.5 rounded-xl font-display font-bold text-xs sm:text-sm cursor-pointer"
+              >
+                Cek Jawaban
+              </button>
+            `
+                : `
+              <span class="text-xs font-bold px-3 py-1 rounded-full ${
+                isCorrect ? 'bg-mint-100 text-mint-700' : 'bg-warm-100 text-warm-700'
+              }">
+                Sudah Diperiksa
+              </span>
+            `
+            }
+          </div>
+
+          ${explanationHtml}
+        `;
+
+        container.appendChild(card);
+      });
+
+      const total = QUIZ_QUESTIONS.length;
+      document.getElementById('quizScoreText').textContent = `${score} / ${total}`;
+      document.getElementById('quizAnsweredText').textContent = `${checkedCount} / ${total}`;
+      const pct = Math.round((checkedCount / total) * 100);
+      document.getElementById('quizProgressBar').style.width = `${pct}%`;
+
+      const summaryCard = document.getElementById('quizSummaryCard');
+      if (checkedCount === total) {
+        summaryCard.classList.remove('hidden');
+        const badge = document.getElementById('quizSummaryBadge');
+        const title = document.getElementById('quizSummaryTitle');
+        const desc = document.getElementById('quizSummaryDesc');
+
+        if (score === total) {
+          badge.textContent = '🏆';
+          title.textContent = `Hebat! Kamu Menjawab Benar ${score} dari ${total} Soal!`;
+          desc.textContent =
+            'Pemahamanmu tentang komunikasi asertif, membedakan pertemanan positif dari bullying/toxic, dan penyelesaian konflik damai sudah sangat baik. Yuk susun Komitmen Kelas di bawah!';
+        } else if (score >= 1) {
+          badge.textContent = '🌟';
+          title.textContent = `Bagus! Skor Kamu ${score} dari ${total}`;
+          desc.textContent =
+            'Kamu sudah mulai menerapkan cara berpikir beretika dalam berteman. Baca kembali pembahasan yang ada lalu lanjutkan menyusun Komitmen Kelas!';
+        } else {
+          badge.textContent = '🌱';
+          title.textContent = `Semangat! Skor Kamu ${score} dari ${total}`;
+          desc.textContent =
+            'Yuk tinjau kembali materi di bagian Eksplorasi Materi dan baca pembahasan tiap soal, lalu lengkapi Komitmen Kelas!';
+        }
+      } else {
+        summaryCard.classList.add('hidden');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. BUILDER KOMITMEN KELAS INTERAKTIF (LOCALSTORAGE + SALIN + CETAK)
+    // -----------------------------------------------------------------------
+    const STORAGE_KEY = 'ruang_etika_sebaya_komitmen_kelas7_v2';
+
+    const PRESET_COMMITMENTS = [
+      {
+        category: 'Komunikasi Asertif & Sopan',
+        color: 'mint',
+        text: 'Kami berbicara secara jujur, jelas, dan sopan tanpa merendahkan atau memaksa teman.'
+      },
+      {
+        category: 'Anti Bullying & Perilaku Toxic',
+        color: 'warm',
+        text: 'Tidak ada ejekan merendahkan, pengucilan, atau perilaku toxic di kelas maupun di grup chat.'
+      },
+      {
+        category: 'Penyelesaian Konflik Damai',
+        color: 'coral',
+        text: 'Jika ada salah paham, kami saling mendengarkan dengan tenang dan mencari solusi damai.'
+      },
+      {
+        category: 'Empati Tatap Muka & Digital',
+        color: 'mint',
+        text: 'Kami menjaga privasi, tidak menyebarkan foto/chat tanpa izin, dan merangkul teman yang menyendiri.'
+      }
+    ];
+
+    const DEFAULT_COMMITMENTS = [
+      {
+        id: 'cmt-default-1',
+        author: 'Kelas 7',
+        category: 'Komunikasi Asertif & Sopan',
+        color: 'mint',
+        text: 'Kami saling menghargai pendapat, berbicara dengan bahasa sopan, dan berani menolak ajakan yang kurang tepat secara baik-baik.'
+      },
+      {
+        id: 'cmt-default-2',
+        author: 'Kelas 7',
+        category: 'Anti Bullying & Perilaku Toxic',
+        color: 'warm',
+        text: 'Kami sepakat menjauhi ejekan merendahkan, pengucilan, serta perilaku toxic baik secara langsung maupun di media sosial.'
+      },
+      {
+        id: 'cmt-default-3',
+        author: 'Kelas 7',
+        category: 'Penyelesaian Konflik Damai',
+        color: 'coral',
+        text: 'Kami menyelesaikan selisih paham dengan kepala dingin, saling memaafkan, dan melapor ke guru/wali kelas bila dibutuhkan.'
+      }
+    ];
+
+    let commitments = loadCommitments();
+
+    function loadCommitments() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_COMMITMENTS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length > 0 ? parsed : [...DEFAULT_COMMITMENTS];
+      } catch (_) {
+        return [...DEFAULT_COMMITMENTS];
+      }
+    }
+
+    function saveCommitments() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(commitments));
+      } catch (_) {}
+    }
+
+    function renderPresetChips() {
+      const container = document.getElementById('presetChipsContainer');
+      container.innerHTML = PRESET_COMMITMENTS.map(
+        (preset, idx) => `
+          <button
+            type="button"
+            onclick="applyPreset(${idx})"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-mint-50 border border-slate-200 hover:border-mint-400 text-xs font-semibold text-slate-700 transition cursor-pointer"
+          >
+            + ${escapeHtml(preset.category)}
+          </button>
+        `
+      ).join('');
+    }
+
+    function applyPreset(idx) {
+      playClick();
+      const preset = PRESET_COMMITMENTS[idx];
+      document.getElementById('commitmentCategorySelect').value = preset.category;
+      document.getElementById('commitmentColorSelect').value = preset.color;
+      document.getElementById('commitmentTextInput').value = preset.text;
+      showToast('✨', 'Template komitmen diisikan. Silakan sesuaikan atau tambahkan!');
+    }
+
+    function handleAddCommitment(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('studentNameInput');
+      const catSelect = document.getElementById('commitmentCategorySelect');
+      const colorSelect = document.getElementById('commitmentColorSelect');
+      const textInput = document.getElementById('commitmentTextInput');
+
+      const text = textInput.value.trim();
+      if (!text) {
+        playSoftAlert();
+        showToast('✏️', 'Tuliskan isi komitmen pertemanan sehat terlebih dahulu ya.');
+        textInput.focus();
+        return;
+      }
+
+      const author = nameInput.value.trim() || 'Kelas 7';
+      const newItem = {
+        id: 'cmt-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        author,
+        category: catSelect.value,
+        color: colorSelect.value,
+        text
+      };
+
+      commitments.unshift(newItem);
+      saveCommitments();
+      renderCommitmentBoard();
+
+      textInput.value = '';
+      playSuccessChime();
+      showToast('📌', `Komitmen dari "${author}" berhasil ditambahkan!`);
+    }
+
+    function removeCommitment(id) {
+      playClick();
+      commitments = commitments.filter((item) => item.id !== id);
+      saveCommitments();
+      renderCommitmentBoard();
+      showToast('🗑️', 'Komitmen telah dihapus.');
+    }
+
+    function resetCommitments() {
+      commitments = [...DEFAULT_COMMITMENTS];
+      saveCommitments();
+      renderCommitmentBoard();
+      showToast('↺', 'Daftar komitmen dikembalikan ke bawaan awal.');
+    }
+
+    function copyCommitments() {
+      const lines = [
+        'KOMITMEN PERTEMANAN SEHAT — KELAS 7 SMP (RUANG ETIKA SEBAYA)',
+        '==============================================================',
+        ...commitments.map(
+          (c, i) => `${i + 1}. [${c.category}] ${c.text} — (${c.author})`
+        )
+      ];
+      const summaryText = lines.join('\n');
+
+      try {
+        const tempArea = document.createElement('textarea');
+        tempArea.value = summaryText;
+        tempArea.setAttribute('readonly', '');
+        tempArea.style.position = 'absolute';
+        tempArea.style.left = '-9999px';
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(tempArea);
+
+        if (ok) {
+          playSuccessChime();
+          showToast('📋', 'Komitmen kelas berhasil disalin!');
+        } else {
+          playSoftAlert();
+          showToast('📋', 'Silakan blok dan salin komitmen secara manual.');
+        }
+      } catch (_) {
+        playSoftAlert();
+        showToast('📋', 'Fitur salin tidak tersedia di browser ini.');
+      }
+    }
+
+    function renderCommitmentBoard() {
+      const board = document.getElementById('commitmentBoard');
+      const countEl = document.getElementById('commitmentCount');
+      countEl.textContent = String(commitments.length);
+
+      if (commitments.length === 0) {
+        board.innerHTML = `
+          <div class="col-span-full clay-surface p-8 text-center">
+            <p class="font-display font-bold text-lg text-slate-700 mb-1">Belum ada komitmen di daftar</p>
+            <p class="text-sm text-slate-500">Gunakan formulir di atas untuk menambahkan komitmen pertemanan sehat!</p>
+          </div>
+        `;
+        return;
+      }
+
+      board.innerHTML = commitments
+        .map((item) => {
+          const cardClass =
+            item.color === 'warm'
+              ? 'clay-card-warm'
+              : item.color === 'coral'
+              ? 'clay-card-coral'
+              : 'clay-card-mint';
+
+          const badgeClass =
+            item.color === 'warm'
+              ? 'bg-warm-500 text-white'
+              : item.color === 'coral'
+              ? 'bg-coral-500 text-white'
+              : 'bg-mint-500 text-white';
+
+          return `
+            <article class="${cardClass} p-6 flex flex-col justify-between tab-panel-enter">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass} shadow">
+                    ${escapeHtml(item.category)}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="removeCommitment('${item.id}')"
+                    title="Hapus komitmen ini"
+                    aria-label="Hapus komitmen ini"
+                    class="text-xs font-bold text-slate-400 hover:text-coral-600 px-2 py-1 rounded-lg hover:bg-white/70 transition cursor-pointer no-print"
+                  >
+                    ✕
+                  </button>
+                </div>
+
+                <p class="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed mb-5">
+                  “${escapeHtml(item.text)}”
+                </p>
+              </div>
+
+              <div class="pt-3 border-t border-slate-900/10 flex items-center justify-between text-xs font-bold text-slate-700">
+                <span>✍️ ${escapeHtml(item.author)}</span>
+                <span class="text-slate-500">Komitmen Kelas</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. UTILITAS KEAMANAN HTML & INISIALISASI
+    // -----------------------------------------------------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      switchTab('beranda');
+      renderPillars();
+      renderConflictSteps();
+      renderScenario();
+      renderQuiz();
+      renderPresetChips();
+      renderCommitmentBoard();
+    });
+  </script>
+</body>
+</html>
